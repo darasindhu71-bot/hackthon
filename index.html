@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Debugger Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+<header>
+<h1>🤖 AI Debugger Pro</h1>
+
+<div class="top-controls">
+
+<button onclick="toggleTheme()">
+🌙 Theme
+</button>
+
+<button onclick="loadSample()">
+📄 Sample
+</button>
+
+</div>
+
+</header>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Lines</h3>
+<p id="lines">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Characters</h3>
+<p id="chars">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Quality</h3>
+<p id="score">100</p>
+</div>
+
+</div>
+
+<textarea
+id="codeInput"
+placeholder="Paste your Python code here..."
+oninput="updateStats()"
+></textarea>
+
+<div class="buttons">
+
+<button onclick="runCode()">
+▶ Run Code
+</button>
+
+<button onclick="debugCode()">
+🐞 Debug
+</button>
+
+<button onclick="copyCode()">
+📋 Copy
+</button>
+
+<button onclick="downloadReport()">
+⬇ Report
+</button>
+
+<button onclick="clearEditor()">
+🗑 Clear
+</button>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>❌ Error Analysis</h2>
+<p id="errorOutput">No errors yet.</p>
+</div>
+
+<div class="card">
+<h2>💡 Explanation</h2>
+<p id="explanation"></p>
+</div>
+
+<div class="card">
+<h2>✅ Suggested Fix</h2>
+<pre id="fixedCode"></pre>
+</div>
+
+<div class="card">
+<h2>🧠 Output</h2>
+<pre id="executionOutput"></pre>
+</div>
+
+</div>
+
+<div class="card">
+<h2>📜 Debug History</h2>
+<ul id="history"></ul>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
